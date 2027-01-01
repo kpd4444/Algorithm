@@ -3,21 +3,17 @@ import java.util.HashSet;
 
 class Solution {
     public int solution(int[] elements) {
-
+        int n = elements.length;
         Set<Integer> set = new HashSet<>();
-        for(int i = 1; i < elements.length; i++){
-            for(int j = 0; j < elements.length; j++){
-                int sum = 0;
-                int index = j;
-                for(int k = 0; k < i; k++){
-                    sum += elements[index++];
-                    if(index >= elements.length){
-                        index = 0;
-                    }
-                }
+        
+        for(int start = 0; start < n; start++){
+            int sum = 0;
+            for(int len = 0; len < n - 1; len++){
+                sum += elements[(start + len) % n];
                 set.add(sum);
             }
         }
+        
         return set.size() + 1;
     }
 }
